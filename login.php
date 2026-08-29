@@ -1,19 +1,19 @@
 <?php
-// api/login.php
 session_start();
+require_once "config/conexion.php";
 
-require_once __DIR__ . '/../config/conexion.php';
-require_once __DIR__ . '/../includes/toast_functions.php';
+// Incluir funciones de toasts
+require_once "includes/toast_functions.php";
 
 if (isset($_SESSION["usuario_id"])) {
     if ($_SESSION["rol"] == "profesional") {
-        header("Location: /professional/panel");
+        header("Location: professional/panel.php");
         exit();
     } elseif ($_SESSION["rol"] == "admin") {
-        header("Location: /admin/panel");
+        header("Location: admin/panel.php");
         exit();
     } else {
-        header("Location: /client/panel");
+        header("Location: client/panel.php");
         exit();
     }
 }
@@ -47,13 +47,13 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 // ==============================
                 
                 if ($usuario["tipo"] == "profesional") {
-                    header("Location: /professional/panel");
+                    header("Location: professional/panel.php");
                     exit();
                 } elseif ($usuario["tipo"] == "admin") {
-                    header("Location: /admin/panel");
+                    header("Location: admin/panel.php");
                     exit();
                 } else {
-                    header("Location: /client/panel");
+                    header("Location: client/panel.php");
                     exit();
                 }
             } else {
@@ -65,17 +65,23 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     }
 }
 ?>
+<!-- El resto del HTML permanece igual -->
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Iniciar sesión - Se Le Tiene</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <?php require_once __DIR__ . '/../includes/particles.php'; ?>
-    <?php require_once __DIR__ . '/../includes/toast.php'; ?>
-    <?php require_once __DIR__ . '/../includes/modal_confirm.php'; ?>
+    <!-- ========================================== -->
+    <!-- TOAST NOTIFICATIONS                         -->
+    <!-- ========================================== -->
+    <?php require_once "includes/toast.php"; ?>
+    <!-- ========================================== -->
+    <!-- Incluir toasts -->
+    <?php require_once "includes/toast.php"; ?>
     <style>
         :root {
             --primary: #0f172a;
@@ -103,20 +109,15 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             justify-content: center;
             padding: 24px;
             -webkit-font-smoothing: antialiased;
-            position: relative;
         }
 
         .login-container {
             max-width: 420px;
             width: 100%;
-            background: rgba(255,255,255,0.85);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255,255,255,0.20);
+            background: var(--card);
             border-radius: var(--radius);
             padding: 40px 36px;
             box-shadow: var(--shadow);
-            position: relative;
-            z-index: 1;
         }
 
         .login-container .logo {
@@ -172,7 +173,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             font-size: 15px;
             font-family: 'Inter', sans-serif;
             transition: var(--transition);
-            background: rgba(255,255,255,0.6);
+            background: var(--bg);
             color: var(--text);
         }
         .form-group input:focus {
@@ -269,24 +270,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     </style>
 </head>
 <body>
-
-<!-- ========================================== -->
-<!-- FONDO DE PARTÍCULAS                        -->
-<!-- ========================================== -->
-<?php require_once __DIR__ . '/../includes/particles.php'; ?>
-
-<!-- ========================================== -->
-<!-- TOAST NOTIFICACIONES                         -->
-<!-- ========================================== -->
-<?php require_once __DIR__ . '/../includes/toast.php'; ?>
-
-<!-- ========================================== -->
-<!-- MODAL DE CONFIRMACIÓN                       -->
-<!-- ========================================== -->
-<?php require_once __DIR__ . '/../includes/modal_confirm.php'; ?>
-
+<?php require_once "includes/toast.php"; ?>
 <div class="login-container">
-    <a href="/" class="logo">
+    <a href="index.php" class="logo">
         Se<span>Le</span>Tiene<span class="dot"></span>
     </a>
     <p class="subtitle">Inicia sesión en tu cuenta</p>
@@ -297,7 +283,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         </div>
     <?php endif; ?>
 
-    <form method="POST" action="/login">
+    <form method="POST" action="">
         <div class="form-group">
             <label>Correo electrónico</label>
             <div class="input-wrapper">
@@ -324,10 +310,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     </div>
 
     <div class="register-link">
-        <a href="/registro">📝 Crear una cuenta</a>
+        <a href="registro.php">📝 Crear una cuenta</a>
     </div>
 
-    <a href="/" class="back-home">
+    <a href="index.php" class="back-home">
         <i class="fas fa-arrow-left"></i> Volver al inicio
     </a>
 </div>
