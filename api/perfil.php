@@ -1,5 +1,6 @@
 <?php
-require_once "config/conexion.php";
+// api/perfil.php
+require_once __DIR__ . '/../config/conexion.php';
 session_start();
 
 $id = isset($_GET["id"]) ? (int)$_GET["id"] : 0;
@@ -39,6 +40,10 @@ if ($id > 0) {
     <title>Perfil profesional - Se Le Tiene</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/responsive.css">
+    <?php require_once __DIR__ . '/../includes/particles.php'; ?>
+    <?php require_once __DIR__ . '/../includes/toast.php'; ?>
+    <?php require_once __DIR__ . '/../includes/modal_confirm.php'; ?>
     <style>
         :root {
             --primary: #0f172a;
@@ -66,8 +71,9 @@ if ($id > 0) {
             line-height: 1.6;
             -webkit-font-smoothing: antialiased;
             min-height: 100vh;
+            position: relative;
         }
-        .container { max-width: 900px; margin: 0 auto; padding: 24px; }
+        .container { max-width: 900px; margin: 0 auto; padding: 24px; position: relative; z-index: 1; }
 
         /* ============================================
            HEADER
@@ -175,7 +181,9 @@ if ($id > 0) {
            PROFILE
            ============================================ */
         .profile-card {
-            background: var(--card);
+            background: rgba(255,255,255,0.85);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.20);
             border-radius: var(--radius);
             box-shadow: var(--shadow);
             overflow: hidden;
@@ -275,9 +283,10 @@ if ($id > 0) {
             grid-template-columns: 1fr 1fr;
             gap: 16px;
             margin: 20px 0 24px;
-            background: var(--bg);
+            background: rgba(255,255,255,0.6);
             padding: 20px 24px;
             border-radius: var(--radius-sm);
+            border: 1px solid #e2e8f0;
         }
         .profile-details .item .label {
             font-size: 13px;
@@ -292,10 +301,11 @@ if ($id > 0) {
         }
 
         .profile-description {
-            background: var(--bg);
+            background: rgba(255,255,255,0.6);
             padding: 20px 24px;
             border-radius: var(--radius-sm);
             margin: 16px 0 24px;
+            border: 1px solid #e2e8f0;
         }
         .profile-description h3 {
             font-size: 16px;
@@ -354,7 +364,9 @@ if ($id > 0) {
         .not-found {
             text-align: center;
             padding: 60px 20px;
-            background: var(--card);
+            background: rgba(255,255,255,0.85);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.20);
             border-radius: var(--radius-sm);
             box-shadow: var(--shadow);
             margin-top: 28px;
@@ -373,9 +385,18 @@ if ($id > 0) {
             font-weight: 600;
         }
 
-        /* ============================================
-           RESPONSIVE
-           ============================================ */
+        .btn-volver {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--secondary);
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            margin-bottom: 16px;
+        }
+        .btn-volver:hover { color: var(--secondary-dark); }
+
         @media (max-width: 768px) {
             .mobile-toggle { display: block; }
             .nav-links {
@@ -401,23 +422,39 @@ if ($id > 0) {
             .profile-details { grid-template-columns: 1fr; }
             .profile-stats { gap: 16px; }
             .profile-actions .btn { width: 100%; justify-content: center; }
+            .container { padding: 16px; }
         }
 
         @media (max-width: 480px) {
             .header { padding: 0 16px; }
-            .container { padding: 16px; }
+            .container { padding: 12px; }
             .profile-body { padding: 0 16px 20px; }
         }
     </style>
 </head>
 <body>
 
+<!-- ========================================== -->
+<!-- FONDO DE PARTÍCULAS                        -->
+<!-- ========================================== -->
+<?php require_once __DIR__ . '/../includes/particles.php'; ?>
+
+<!-- ========================================== -->
+<!-- TOAST NOTIFICACIONES                         -->
+<!-- ========================================== -->
+<?php require_once __DIR__ . '/../includes/toast.php'; ?>
+
+<!-- ========================================== -->
+<!-- MODAL DE CONFIRMACIÓN                       -->
+<!-- ========================================== -->
+<?php require_once __DIR__ . '/../includes/modal_confirm.php'; ?>
+
 <!-- ==========================================
      HEADER
      ========================================== -->
 <header class="header">
     <div class="header-inner">
-        <a href="/se-le-tiene/index.php" class="logo">
+        <a href="/" class="logo">
             Se<span>Le</span>Tiene<span class="dot"></span>
         </a>
 
@@ -428,21 +465,21 @@ if ($id > 0) {
         <nav class="nav-links" id="navLinks">
             <?php if (isset($_SESSION["usuario_id"])): ?>
                 <?php if ($_SESSION["rol"] == "cliente"): ?>
-                    <a href="/se-le-tiene/buscar.php"><i class="fas fa-search"></i> Buscar</a>
-                    <a href="/se-le-tiene/client/mis_solicitudes.php"><i class="fas fa-list"></i> Mis solicitudes</a>
-                    <a href="/se-le-tiene/client/panel.php"><i class="fas fa-user"></i> Panel</a>
+                    <a href="/buscar"><i class="fas fa-search"></i> Buscar</a>
+                    <a href="/client/mis_solicitudes"><i class="fas fa-list"></i> Mis solicitudes</a>
+                    <a href="/client/panel"><i class="fas fa-user"></i> Panel</a>
                 <?php elseif ($_SESSION["rol"] == "profesional"): ?>
-                    <a href="/se-le-tiene/professional/panel.php"><i class="fas fa-chart-pie"></i> Panel</a>
-                    <a href="/se-le-tiene/professional/mis_solicitudes.php"><i class="fas fa-inbox"></i> Solicitudes</a>
+                    <a href="/professional/panel"><i class="fas fa-chart-pie"></i> Panel</a>
+                    <a href="/professional/mis_solicitudes"><i class="fas fa-inbox"></i> Solicitudes</a>
                 <?php endif; ?>
                 <div class="user-badge">
                     <span class="avatar-mini"><?= strtoupper(substr($_SESSION["nombre"] ?? "U", 0, 1)) ?></span>
                     <?= htmlspecialchars($_SESSION["nombre"] ?? "Usuario") ?>
                 </div>
-                <a href="/se-le-tiene/cerrar_session.php" class="btn-primary"><i class="fas fa-sign-out-alt"></i> Salir</a>
+                <a href="/cerrar_session" class="btn-primary"><i class="fas fa-sign-out-alt"></i> Salir</a>
             <?php else: ?>
-                <a href="/se-le-tiene/login.php" class="btn-primary"><i class="fas fa-sign-in-alt"></i> Iniciar sesión</a>
-                <a href="/se-le-tiene/registro.php"><i class="fas fa-user-plus"></i> Registrarse</a>
+                <a href="/login" class="btn-primary"><i class="fas fa-sign-in-alt"></i> Iniciar sesión</a>
+                <a href="/registro"><i class="fas fa-user-plus"></i> Registrarse</a>
             <?php endif; ?>
         </nav>
     </div>
@@ -452,6 +489,10 @@ if ($id > 0) {
      CONTENIDO
      ========================================== -->
 <div class="container">
+
+    <a href="/buscar" class="btn-volver">
+        <i class="fas fa-arrow-left"></i> Volver a buscar
+    </a>
 
     <?php if ($profesional): ?>
 
@@ -553,28 +594,28 @@ if ($id > 0) {
                 <!-- ACTIONS -->
                 <div class="profile-actions">
                     <?php if (isset($_SESSION["usuario_id"]) && $_SESSION["rol"] == "cliente"): ?>
-                        <a href="solicitar_servicio.php?id=<?= (int)$profesional['id'] ?>" class="btn btn-success">
+                        <a href="/solicitar_servicio?id=<?= (int)$profesional['id'] ?>" class="btn btn-success">
                             <i class="fas fa-paper-plane"></i> Solicitar servicio
                         </a>
                         <a href="#" class="btn btn-outline-custom">
                             <i class="fas fa-comment"></i> Contactar
                         </a>
                     <?php elseif (!isset($_SESSION["usuario_id"])): ?>
-                        <a href="login.php" class="btn btn-primary-custom">
+                        <a href="/login" class="btn btn-primary-custom">
                             <i class="fas fa-sign-in-alt"></i> Iniciar sesión para solicitar
                         </a>
-                        <a href="registro.php" class="btn btn-outline-custom">
+                        <a href="/registro" class="btn btn-outline-custom">
                             <i class="fas fa-user-plus"></i> Registrarse
                         </a>
                     <?php endif; ?>
 
                     <?php if (isset($_SESSION["usuario_id"]) && $_SESSION["usuario_id"] == $profesional["usuario_id"]): ?>
-                        <a href="professional/editar_perfil.php" class="btn btn-primary-custom">
+                        <a href="/professional/editar_perfil" class="btn btn-primary-custom">
                             <i class="fas fa-user-edit"></i> Editar perfil
                         </a>
                     <?php endif; ?>
 
-                    <a href="buscar.php" class="btn btn-outline-custom">
+                    <a href="/buscar" class="btn btn-outline-custom">
                         <i class="fas fa-arrow-left"></i> Volver a buscar
                     </a>
                 </div>
@@ -588,7 +629,7 @@ if ($id > 0) {
             <span class="icon">😕</span>
             <h2>Profesional no encontrado</h2>
             <p>El profesional que estás buscando no existe o ha sido eliminado.</p>
-            <a href="buscar.php" class="btn"><i class="fas fa-search"></i> Buscar profesionales</a>
+            <a href="/buscar" class="btn"><i class="fas fa-search"></i> Buscar profesionales</a>
         </div>
 
     <?php endif; ?>

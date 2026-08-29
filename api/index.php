@@ -1,7 +1,9 @@
 <?php
+// api/index.php
 session_start();
-require_once "config/conexion.php";
-require_once "includes/toast_functions.php";
+
+require_once __DIR__ . '/../config/conexion.php';
+require_once __DIR__ . '/../config/funciones.php';
 
 // Obtener categorías
 $sql = "SELECT * FROM categorias WHERE estado = 'activo' ORDER BY nombre LIMIT 8";
@@ -46,10 +48,10 @@ $stats = $result->fetch_assoc();
     <title>Se Le Tiene - Profesionales de confianza</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="/se-le-tiene/css/responsive.css">
-    <?php require_once "includes/particles.php"; ?>
-    <?php require_once "includes/toast.php"; ?>
-    <?php require_once "includes/modal_confirm.php"; ?>
+    <link rel="stylesheet" href="/css/responsive.css">
+    <?php require_once __DIR__ . '/../includes/particles.php'; ?>
+    <?php require_once __DIR__ . '/../includes/toast.php'; ?>
+    <?php require_once __DIR__ . '/../includes/modal_confirm.php'; ?>
     <style>
         :root {
             --primary: #0f172a;
@@ -586,24 +588,24 @@ $stats = $result->fetch_assoc();
 <!-- ========================================== -->
 <!-- FONDO DE PARTÍCULAS                        -->
 <!-- ========================================== -->
-<?php require_once "includes/particles.php"; ?>
+<?php require_once __DIR__ . '/../includes/particles.php'; ?>
 
 <!-- ========================================== -->
 <!-- TOAST NOTIFICATIONS                         -->
 <!-- ========================================== -->
-<?php require_once "includes/toast.php"; ?>
+<?php require_once __DIR__ . '/../includes/toast.php'; ?>
 
 <!-- ========================================== -->
 <!-- MODAL DE CONFIRMACIÓN                       -->
 <!-- ========================================== -->
-<?php require_once "includes/modal_confirm.php"; ?>
+<?php require_once __DIR__ . '/../includes/modal_confirm.php'; ?>
 
 <!-- ==========================================
      HEADER
      ========================================== -->
 <header class="header">
     <div class="header-inner">
-        <a href="/se-le-tiene/index.php" class="logo">
+        <a href="/" class="logo">
             Se<span>Le</span>Tiene<span class="dot"></span>
         </a>
 
@@ -614,15 +616,15 @@ $stats = $result->fetch_assoc();
         <nav class="nav-links" id="navLinks">
             <?php if (isset($_SESSION["usuario_id"])): ?>
                 <?php if ($_SESSION["rol"] == "cliente"): ?>
-                    <a href="/se-le-tiene/buscar.php"><i class="fas fa-search"></i> Buscar</a>
-                    <a href="/se-le-tiene/client/mis_solicitudes.php"><i class="fas fa-list"></i> Mis solicitudes</a>
-                    <a href="/se-le-tiene/client/panel.php"><i class="fas fa-user"></i> Panel</a>
+                    <a href="/buscar"><i class="fas fa-search"></i> Buscar</a>
+                    <a href="/client/mis_solicitudes"><i class="fas fa-list"></i> Mis solicitudes</a>
+                    <a href="/client/panel"><i class="fas fa-user"></i> Panel</a>
                 <?php elseif ($_SESSION["rol"] == "profesional"): ?>
-                    <a href="/se-le-tiene/professional/panel.php"><i class="fas fa-chart-pie"></i> Panel</a>
-                    <a href="/se-le-tiene/professional/mis_solicitudes.php"><i class="fas fa-inbox"></i> Solicitudes</a>
-                    <a href="/se-le-tiene/perfil.php?id=<?= $_SESSION['usuario_id'] ?? 0 ?>"><i class="fas fa-user"></i> Perfil</a>
+                    <a href="/professional/panel"><i class="fas fa-chart-pie"></i> Panel</a>
+                    <a href="/professional/mis_solicitudes"><i class="fas fa-inbox"></i> Solicitudes</a>
+                    <a href="/perfil?id=<?= $_SESSION['usuario_id'] ?? 0 ?>"><i class="fas fa-user"></i> Perfil</a>
                 <?php elseif ($_SESSION["rol"] == "admin"): ?>
-                    <a href="/se-le-tiene/admin/panel.php"><i class="fas fa-crown"></i> Admin</a>
+                    <a href="/admin/panel"><i class="fas fa-crown"></i> Admin</a>
                 <?php endif; ?>
                 <div class="user-badge">
                     <span class="avatar-mini">
@@ -630,11 +632,11 @@ $stats = $result->fetch_assoc();
                     </span>
                     <?= htmlspecialchars($_SESSION["nombre"] ?? "Usuario") ?>
                 </div>
-                <a href="/se-le-tiene/cerrar_session.php" class="btn-primary"><i class="fas fa-sign-out-alt"></i> Salir</a>
+                <a href="/cerrar_session" class="btn-primary"><i class="fas fa-sign-out-alt"></i> Salir</a>
             <?php else: ?>
-                <a href="/se-le-tiene/buscar.php"><i class="fas fa-search"></i> Buscar</a>
-                <a href="/se-le-tiene/login.php" class="btn-primary"><i class="fas fa-sign-in-alt"></i> Iniciar sesión</a>
-                <a href="/se-le-tiene/registro.php"><i class="fas fa-user-plus"></i> Registrarse</a>
+                <a href="/buscar"><i class="fas fa-search"></i> Buscar</a>
+                <a href="/login" class="btn-primary"><i class="fas fa-sign-in-alt"></i> Iniciar sesión</a>
+                <a href="/registro"><i class="fas fa-user-plus"></i> Registrarse</a>
             <?php endif; ?>
         </nav>
     </div>
@@ -650,7 +652,7 @@ $stats = $result->fetch_assoc();
         <div style="position: relative; z-index: 2;">
             <h1>Encuentra al <span class="highlight">profesional</span> que necesitas</h1>
             <p>Miles de profesionales de confianza en todo el país, listos para ayudarte.</p>
-            <form action="buscar.php" method="GET" class="search-box">
+            <form action="/buscar" method="GET" class="search-box">
                 <input type="text" name="buscar" placeholder="¿Qué servicio necesitas? (ej: electricista, plomero...)" required>
                 <button type="submit"><i class="fas fa-arrow-right"></i> Buscar</button>
             </form>
@@ -677,7 +679,7 @@ $stats = $result->fetch_assoc();
     <h2 class="section-title">📂 Categorías de servicios</h2>
     <div class="categorias-grid">
         <?php foreach ($categorias as $cat): ?>
-            <a href="buscar.php?categoria=<?= urlencode($cat['nombre']) ?>" class="categoria-item">
+            <a href="/buscar?categoria=<?= urlencode($cat['nombre']) ?>" class="categoria-item">
                 <span class="icon"><?= htmlspecialchars($cat['icono'] ?? '🔧') ?></span>
                 <span class="name"><?= htmlspecialchars($cat['nombre']) ?></span>
             </a>
@@ -701,7 +703,7 @@ $stats = $result->fetch_assoc();
                     <div class="profesion"><?= htmlspecialchars($prof['profesion']) ?></div>
                     <div class="ubicacion"><i class="fas fa-map-pin"></i> <?= htmlspecialchars($prof['ciudad'] ?? 'No especificada') ?></div>
                     <div class="rating"><i class="fas fa-star"></i> <?= number_format((float)$prof['calificacion'], 1) ?></div>
-                    <a href="perfil.php?id=<?= (int)$prof['id'] ?>" class="btn">Ver perfil <i class="fas fa-arrow-right"></i></a>
+                    <a href="/perfil?id=<?= (int)$prof['id'] ?>" class="btn">Ver perfil <i class="fas fa-arrow-right"></i></a>
                 </div>
             <?php endforeach; ?>
         </div>
@@ -749,14 +751,14 @@ $stats = $result->fetch_assoc();
         </div>
         <div>
             <h4>Plataforma</h4>
-            <a href="/se-le-tiene/buscar.php">🔍 Buscar profesionales</a>
-            <a href="/se-le-tiene/registro.php">📝 Registrarse</a>
-            <a href="/se-le-tiene/login.php">🔐 Iniciar sesión</a>
+            <a href="/buscar">🔍 Buscar profesionales</a>
+            <a href="/registro">📝 Registrarse</a>
+            <a href="/login">🔐 Iniciar sesión</a>
         </div>
         <div>
             <h4>Ayuda</h4>
-            <a href="#">📖 Cómo funciona</a>
-            <a href="#">❓ Preguntas frecuentes</a>
+            <a href="/terminos">📖 Términos</a>
+            <a href="/privacidad">🔒 Privacidad</a>
             <a href="#">📞 Contacto</a>
         </div>
         <div>
